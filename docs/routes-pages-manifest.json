@@ -1,0 +1,586 @@
+{
+  "version": "1.0",
+  "folderStructurePolicy": "FLEXIBLE",
+  "totalPages": 25,
+  "stackManifestReference": "00-STACK-MANIFEST.md v1.0",
+  "apiContractReference": "04-API-CONTRACT.md v1.0",
+  "pages": [
+    {
+      "id": "page-001",
+      "name": "LoginPage",
+      "filePath": "client/src/pages/auth/LoginPage.tsx",
+      "routePath": "/login",
+      "authenticated": false,
+      "purpose": "User authentication",
+      "apiDependencies": [
+        "POST /api/auth/login"
+      ],
+      "dataDependencies": [],
+      "componentDependencies": [
+        "Button",
+        "Input",
+        "Form",
+        "FormControl",
+        "FormField",
+        "FormItem",
+        "FormLabel",
+        "FormMessage",
+        "Checkbox",
+        "Alert",
+        "AlertDescription"
+      ]
+    },
+    {
+      "id": "page-002",
+      "name": "RegisterPage",
+      "filePath": "client/src/pages/auth/RegisterPage.tsx",
+      "routePath": "/register",
+      "authenticated": false,
+      "purpose": "New user registration",
+      "apiDependencies": [
+        "POST /api/auth/register"
+      ],
+      "dataDependencies": [],
+      "componentDependencies": [
+        "Button",
+        "Input",
+        "Form",
+        "FormControl",
+        "FormField",
+        "FormItem",
+        "FormLabel",
+        "FormMessage",
+        "FormDescription",
+        "Checkbox",
+        "Alert"
+      ]
+    },
+    {
+      "id": "page-003",
+      "name": "ForgotPasswordPage",
+      "filePath": "client/src/pages/auth/ForgotPasswordPage.tsx",
+      "routePath": "/forgot-password",
+      "authenticated": false,
+      "purpose": "Request password reset",
+      "apiDependencies": [
+        "POST /api/auth/password-reset/request"
+      ],
+      "dataDependencies": [],
+      "componentDependencies": [
+        "Button",
+        "Input",
+        "Form",
+        "Alert"
+      ]
+    },
+    {
+      "id": "page-004",
+      "name": "ResetPasswordPage",
+      "filePath": "client/src/pages/auth/ResetPasswordPage.tsx",
+      "routePath": "/reset-password",
+      "authenticated": false,
+      "purpose": "Complete password reset",
+      "apiDependencies": [
+        "POST /api/auth/password-reset/reset"
+      ],
+      "dataDependencies": [],
+      "componentDependencies": [
+        "Button",
+        "Input",
+        "Form",
+        "Alert"
+      ]
+    },
+    {
+      "id": "page-005",
+      "name": "EmailVerificationPage",
+      "filePath": "client/src/pages/auth/EmailVerificationPage.tsx",
+      "routePath": "/verify-email",
+      "authenticated": false,
+      "purpose": "Confirm email address",
+      "apiDependencies": [
+        "POST /api/auth/verify-email"
+      ],
+      "dataDependencies": [],
+      "componentDependencies": [
+        "Button",
+        "Alert",
+        "Card"
+      ]
+    },
+    {
+      "id": "page-006",
+      "name": "DashboardPage",
+      "filePath": "client/src/pages/DashboardPage.tsx",
+      "routePath": "/",
+      "authenticated": true,
+      "purpose": "Main application dashboard",
+      "apiDependencies": [
+        "GET /api/dashboard/overview",
+        "GET /api/dashboard/recent-activity"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardContent",
+        "Button"
+      ]
+    },
+    {
+      "id": "page-007",
+      "name": "ProjectsListPage",
+      "filePath": "client/src/pages/projects/ProjectsListPage.tsx",
+      "routePath": "/projects",
+      "authenticated": true,
+      "purpose": "View all projects",
+      "apiDependencies": [
+        "GET /api/projects",
+        "DELETE /api/projects/:projectId"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Card",
+        "Button",
+        "Badge",
+        "DropdownMenu",
+        "Dialog"
+      ]
+    },
+    {
+      "id": "page-008",
+      "name": "ProjectDetailPage",
+      "filePath": "client/src/pages/projects/ProjectDetailPage.tsx",
+      "routePath": "/projects/:projectId",
+      "authenticated": true,
+      "purpose": "View single project",
+      "apiDependencies": [
+        "GET /api/projects/:projectId",
+        "GET /api/projects/:projectId/sources",
+        "GET /api/projects/:projectId/processing-jobs",
+        "GET /api/projects/:projectId/datasets"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Card",
+        "Button",
+        "Tabs",
+        "TabsList",
+        "TabsTrigger",
+        "TabsContent",
+        "Table",
+        "Badge"
+      ]
+    },
+    {
+      "id": "page-009",
+      "name": "CreateProjectPage",
+      "filePath": "client/src/pages/projects/CreateProjectPage.tsx",
+      "routePath": "/projects/new",
+      "authenticated": true,
+      "purpose": "Create new project",
+      "apiDependencies": [
+        "POST /api/projects"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Form",
+        "FormField",
+        "FormItem",
+        "FormLabel",
+        "FormControl",
+        "FormDescription",
+        "FormMessage",
+        "Input",
+        "Textarea",
+        "Button"
+      ]
+    },
+    {
+      "id": "page-010",
+      "name": "EditProjectPage",
+      "filePath": "client/src/pages/projects/EditProjectPage.tsx",
+      "routePath": "/projects/:projectId/edit",
+      "authenticated": true,
+      "purpose": "Edit project details",
+      "apiDependencies": [
+        "GET /api/projects/:projectId",
+        "PATCH /api/projects/:projectId"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Form",
+        "Input",
+        "Textarea",
+        "Button",
+        "Dialog"
+      ]
+    },
+    {
+      "id": "page-011",
+      "name": "SourcesListPage",
+      "filePath": "client/src/pages/sources/SourcesListPage.tsx",
+      "routePath": "/projects/:projectId/sources",
+      "authenticated": true,
+      "purpose": "View project sources",
+      "apiDependencies": [
+        "GET /api/projects/:projectId/sources",
+        "DELETE /api/sources/:sourceId"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Card",
+        "Button",
+        "DropdownMenu",
+        "Dialog",
+        "Badge"
+      ]
+    },
+    {
+      "id": "page-012",
+      "name": "AddFileSourcePage",
+      "filePath": "client/src/pages/sources/AddFileSourcePage.tsx",
+      "routePath": "/projects/:projectId/sources/file",
+      "authenticated": true,
+      "purpose": "Upload file source",
+      "apiDependencies": [
+        "POST /api/sources/file"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Button",
+        "Alert",
+        "AlertDescription",
+        "Progress"
+      ]
+    },
+    {
+      "id": "page-013",
+      "name": "AddAPISourcePage",
+      "filePath": "client/src/pages/sources/AddAPISourcePage.tsx",
+      "routePath": "/projects/:projectId/sources/api",
+      "authenticated": true,
+      "purpose": "Connect API source",
+      "apiDependencies": [
+        "POST /api/sources/api",
+        "POST /api/sources/api/test-connection"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Form",
+        "Input",
+        "Button",
+        "Alert",
+        "Select"
+      ]
+    },
+    {
+      "id": "page-014",
+      "name": "ConfigurationPage",
+      "filePath": "client/src/pages/processing/ConfigurationPage.tsx",
+      "routePath": "/projects/:projectId/configure",
+      "authenticated": true,
+      "purpose": "Configure processing",
+      "apiDependencies": [
+        "GET /api/projects/:projectId/sources",
+        "GET /api/configurations?sourceId=:sourceId",
+        "POST /api/configurations",
+        "PATCH /api/configurations/:configId"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Form",
+        "Select",
+        "Switch",
+        "Table",
+        "Button",
+        "Card",
+        "Label",
+        "RadioGroup"
+      ]
+    },
+    {
+      "id": "page-015",
+      "name": "ProcessingStatusPage",
+      "filePath": "client/src/pages/processing/ProcessingStatusPage.tsx",
+      "routePath": "/projects/:projectId/processing",
+      "authenticated": true,
+      "purpose": "Monitor processing jobs",
+      "apiDependencies": [
+        "GET /api/projects/:projectId/processing-jobs",
+        "GET /api/processing-jobs/:jobId",
+        "POST /api/processing-jobs/:jobId/cancel"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardContent",
+        "Progress",
+        "Table",
+        "Button",
+        "Badge"
+      ]
+    },
+    {
+      "id": "page-016",
+      "name": "ProcessingLogsPage",
+      "filePath": "client/src/pages/processing/ProcessingLogsPage.tsx",
+      "routePath": "/projects/:projectId/logs",
+      "authenticated": true,
+      "purpose": "View processing logs",
+      "apiDependencies": [
+        "GET /api/processing-jobs/:jobId/logs"
+      ],
+      "dataDependencies": [
+        "User",
+        "Project"
+      ],
+      "componentDependencies": [
+        "Button",
+        "Select",
+        "Card"
+      ]
+    },
+    {
+      "id": "page-017",
+      "name": "DatasetsListPage",
+      "filePath": "client/src/pages/datasets/DatasetsListPage.tsx",
+      "routePath": "/datasets",
+      "authenticated": true,
+      "purpose": "View all datasets",
+      "apiDependencies": [
+        "GET /api/datasets",
+        "DELETE /api/datasets/:datasetId"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Table",
+        "TableHeader",
+        "TableRow",
+        "TableHead",
+        "TableBody",
+        "TableCell",
+        "Button",
+        "Badge",
+        "DropdownMenu",
+        "Dialog",
+        "Input"
+      ]
+    },
+    {
+      "id": "page-018",
+      "name": "DatasetDetailPage",
+      "filePath": "client/src/pages/datasets/DatasetDetailPage.tsx",
+      "routePath": "/datasets/:datasetId",
+      "authenticated": true,
+      "purpose": "View dataset details",
+      "apiDependencies": [
+        "GET /api/datasets/:datasetId",
+        "GET /api/datasets/:datasetId/stats",
+        "GET /api/datasets/:datasetId/download"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardContent",
+        "Button",
+        "Badge",
+        "Separator"
+      ]
+    },
+    {
+      "id": "page-019",
+      "name": "DatasetPreviewPage",
+      "filePath": "client/src/pages/datasets/DatasetPreviewPage.tsx",
+      "routePath": "/datasets/:datasetId/preview",
+      "authenticated": true,
+      "purpose": "Preview dataset records",
+      "apiDependencies": [
+        "GET /api/datasets/:datasetId/preview"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardContent",
+        "Button",
+        "Separator"
+      ]
+    },
+    {
+      "id": "page-020",
+      "name": "SchemasListPage",
+      "filePath": "client/src/pages/schemas/SchemasListPage.tsx",
+      "routePath": "/schemas",
+      "authenticated": true,
+      "purpose": "View custom schemas",
+      "apiDependencies": [
+        "GET /api/custom-schemas"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Table",
+        "Button",
+        "Badge",
+        "Alert",
+        "AlertDescription"
+      ]
+    },
+    {
+      "id": "page-021",
+      "name": "SchemaDetailPage",
+      "filePath": "client/src/pages/schemas/SchemaDetailPage.tsx",
+      "routePath": "/schemas/:schemaId",
+      "authenticated": true,
+      "purpose": "View schema details",
+      "apiDependencies": [
+        "GET /api/custom-schemas/:schemaId"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "Card",
+        "Table",
+        "Badge",
+        "Button"
+      ]
+    },
+    {
+      "id": "page-022",
+      "name": "SettingsProfilePage",
+      "filePath": "client/src/pages/settings/SettingsProfilePage.tsx",
+      "routePath": "/settings/profile",
+      "authenticated": true,
+      "purpose": "User profile settings",
+      "apiDependencies": [
+        "GET /api/auth/me",
+        "PATCH /api/users/:userId"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "SettingsNavigation",
+        "Form",
+        "FormField",
+        "FormItem",
+        "FormLabel",
+        "FormControl",
+        "FormMessage",
+        "Input",
+        "Button"
+      ]
+    },
+    {
+      "id": "page-023",
+      "name": "SettingsOrganizationPage",
+      "filePath": "client/src/pages/settings/SettingsOrganizationPage.tsx",
+      "routePath": "/settings/organization",
+      "authenticated": true,
+      "purpose": "Organization settings",
+      "apiDependencies": [
+        "GET /api/organizations/:organizationId",
+        "PATCH /api/organizations/:organizationId"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "SettingsNavigation",
+        "Form",
+        "Input",
+        "Button"
+      ]
+    },
+    {
+      "id": "page-024",
+      "name": "SettingsTeamPage",
+      "filePath": "client/src/pages/settings/SettingsTeamPage.tsx",
+      "routePath": "/settings/team",
+      "authenticated": true,
+      "purpose": "Team management",
+      "apiDependencies": [
+        "GET /api/organizations/:organizationId/members",
+        "POST /api/invitations",
+        "DELETE /api/invitations/:invitationId",
+        "DELETE /api/organizations/:organizationId/members/:userId"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "SettingsNavigation",
+        "Form",
+        "Table",
+        "Button",
+        "DropdownMenu",
+        "Dialog",
+        "Badge",
+        "Select"
+      ]
+    },
+    {
+      "id": "page-025",
+      "name": "SettingsSecurityPage",
+      "filePath": "client/src/pages/settings/SettingsSecurityPage.tsx",
+      "routePath": "/settings/security",
+      "authenticated": true,
+      "purpose": "Security settings",
+      "apiDependencies": [
+        "POST /api/auth/change-password"
+      ],
+      "dataDependencies": [
+        "User"
+      ],
+      "componentDependencies": [
+        "SettingsNavigation",
+        "Form",
+        "Input",
+        "Button",
+        "Card"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-01-29T12:00:00.000Z",
+  "applicationName": "Foundry",
+  "totalEndpoints": 74,
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "serviceFile": "auth.service.ts",
+      "functionName": "registerUser",
+      "authenticated": false,
+      "parameters": [
+        { "name": "email", "type": "string", "source": "body" },
+        { "name": "password", "type": "string", "source": "body" },
+        { "name": "name", "type": "string", "source": "body" },
+        { "name": "organizationName", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<{ user: User; organization: Organization; tokens: { accessToken: string; refreshToken: string } }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "serviceFile": "auth.service.ts",
+      "functionName": "loginUser",
+      "authenticated": false,
+      "parameters": [
+        { "name": "email", "type": "string", "source": "body" },
+        { "name": "password", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<{ user: User; tokens: { accessToken: string; refreshToken: string } }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "serviceFile": "auth.service.ts",
+      "functionName": "refreshTokens",
+      "authenticated": false,
+      "parameters": [
+        { "name": "refreshToken", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<{ accessToken: string; refreshToken: string }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "serviceFile": "auth.service.ts",
+      "functionName": "logoutUser",
+      "authenticated": true,
+      "parameters": [
+        { "name": "refreshToken", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "serviceFile": "users.service.ts",
+      "functionName": "getUserById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<User>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/verify",
+      "serviceFile": "auth.service.ts",
+      "functionName": "verifySession",
+      "authenticated": true,
+      "parameters": [
+        { "name": "accessToken", "type": "string", "source": "header" }
+      ],
+      "returns": "Promise<{ valid: boolean; user: User }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password-reset/request",
+      "serviceFile": "auth.service.ts",
+      "functionName": "requestPasswordReset",
+      "authenticated": false,
+      "parameters": [
+        { "name": "email", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password-reset/verify",
+      "serviceFile": "auth.service.ts",
+      "functionName": "verifyPasswordResetToken",
+      "authenticated": false,
+      "parameters": [
+        { "name": "token", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<{ valid: boolean; email: string }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password-reset/reset",
+      "serviceFile": "auth.service.ts",
+      "functionName": "resetPassword",
+      "authenticated": false,
+      "parameters": [
+        { "name": "token", "type": "string", "source": "body" },
+        { "name": "newPassword", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/:organizationId",
+      "serviceFile": "organizations.service.ts",
+      "functionName": "getOrganizationById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<Organization>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/organizations/:organizationId",
+      "serviceFile": "organizations.service.ts",
+      "functionName": "updateOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "params" },
+        { "name": "name", "type": "string", "source": "body", "optional": true }
+      ],
+      "returns": "Promise<Organization>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/:organizationId/members",
+      "serviceFile": "users.service.ts",
+      "functionName": "getUsersByOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "params" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" },
+        { "name": "role", "type": "string", "source": "query", "optional": true }
+      ],
+      "returns": "Promise<{ data: User[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/:organizationId/stats",
+      "serviceFile": "organizations.service.ts",
+      "functionName": "getOrganizationStats",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ totalProjects: number; totalSources: number; totalDatasets: number; totalProcessingJobs: number; activeMembers: number; storageUsed: number; lastActivityAt: string }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "serviceFile": "users.service.ts",
+      "functionName": "getUsersByOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" },
+        { "name": "role", "type": "string", "source": "query", "optional": true },
+        { "name": "search", "type": "string", "source": "query", "optional": true }
+      ],
+      "returns": "Promise<{ data: User[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/:userId",
+      "serviceFile": "users.service.ts",
+      "functionName": "getUserById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<User>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/:userId",
+      "serviceFile": "users.service.ts",
+      "functionName": "updateUser",
+      "authenticated": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "source": "params" },
+        { "name": "name", "type": "string", "source": "body", "optional": true }
+      ],
+      "returns": "Promise<User>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/:userId/role",
+      "serviceFile": "users.service.ts",
+      "functionName": "updateUserRole",
+      "authenticated": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "source": "params" },
+        { "name": "role", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<User>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/users/:userId",
+      "serviceFile": "users.service.ts",
+      "functionName": "deleteUser",
+      "authenticated": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/:userId/activity",
+      "serviceFile": "users.service.ts",
+      "functionName": "getUserActivity",
+      "authenticated": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "source": "params" },
+        { "name": "limit", "type": "number", "source": "query" }
+      ],
+      "returns": "Promise<{ recentProjects: Project[]; recentJobs: ProcessingJob[]; totalProjects: number; totalDatasets: number }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/invitations",
+      "serviceFile": "invitations.service.ts",
+      "functionName": "createInvitation",
+      "authenticated": true,
+      "parameters": [
+        { "name": "email", "type": "string", "source": "body" },
+        { "name": "role", "type": "string", "source": "body" },
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "invitedBy", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<Invitation>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/invitations",
+      "serviceFile": "invitations.service.ts",
+      "functionName": "getInvitationsByOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" }
+      ],
+      "returns": "Promise<{ data: Invitation[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/invitations/:invitationId",
+      "serviceFile": "invitations.service.ts",
+      "functionName": "getInvitationByToken",
+      "authenticated": false,
+      "parameters": [
+        { "name": "invitationId", "type": "string", "source": "params" },
+        { "name": "token", "type": "string", "source": "query" }
+      ],
+      "returns": "Promise<{ id: string; email: string; role: string; organizationName: string; inviterName: string; expiresAt: string }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/invitations/:invitationId/accept",
+      "serviceFile": "invitations.service.ts",
+      "functionName": "acceptInvitation",
+      "authenticated": false,
+      "parameters": [
+        { "name": "invitationId", "type": "string", "source": "params" },
+        { "name": "token", "type": "string", "source": "body" },
+        { "name": "password", "type": "string", "source": "body" },
+        { "name": "name", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<{ user: User; tokens: { accessToken: string; refreshToken: string } }>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/invitations/:invitationId",
+      "serviceFile": "invitations.service.ts",
+      "functionName": "cancelInvitation",
+      "authenticated": true,
+      "parameters": [
+        { "name": "invitationId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "serviceFile": "projects.service.ts",
+      "functionName": "createProject",
+      "authenticated": true,
+      "parameters": [
+        { "name": "name", "type": "string", "source": "body" },
+        { "name": "description", "type": "string", "source": "body", "optional": true },
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "createdBy", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<Project>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "serviceFile": "projects.service.ts",
+      "functionName": "getProjectsByOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" },
+        { "name": "search", "type": "string", "source": "query", "optional": true },
+        { "name": "includeDeleted", "type": "boolean", "source": "query", "optional": true }
+      ],
+      "returns": "Promise<{ data: Project[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId",
+      "serviceFile": "projects.service.ts",
+      "functionName": "getProjectById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "projectId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ project: Project; stats: { sourceCount: number; datasetCount: number; totalRecords: number; lastProcessedAt: string | null } }>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/projects/:projectId",
+      "serviceFile": "projects.service.ts",
+      "functionName": "updateProject",
+      "authenticated": true,
+      "parameters": [
+        { "name": "projectId", "type": "string", "source": "params" },
+        { "name": "name", "type": "string", "source": "body", "optional": true },
+        { "name": "description", "type": "string", "source": "body", "optional": true }
+      ],
+      "returns": "Promise<Project>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:projectId",
+      "serviceFile": "projects.service.ts",
+      "functionName": "deleteProject",
+      "authenticated": true,
+      "parameters": [
+        { "name": "projectId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/restore",
+      "serviceFile": "projects.service.ts",
+      "functionName": "restoreProject",
+      "authenticated": true,
+      "parameters": [
+        { "name": "projectId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<Project>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/sources/upload",
+      "serviceFile": "sources.service.ts",
+      "functionName": "createFileUploadSource",
+      "authenticated": true,
+      "parameters": [
+        { "name": "file", "type": "Express.Multer.File", "source": "multipart" },
+        { "name": "name", "type": "string", "source": "multipart", "optional": true },
+        { "name": "description", "type": "string", "source": "multipart", "optional": true },
+        { "name": "projectId", "type": "string", "source": "params" },
+        { "name": "organizationId", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<Source>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/sources/api",
+      "serviceFile": "sources.service.ts",
+      "functionName": "createApiConnectorSource",
+      "authenticated": true,
+      "parameters": [
+        { "name": "name", "type": "string", "source": "body" },
+        { "name": "description", "type": "string", "source": "body", "optional": true },
+        { "name": "apiConfig", "type": "object", "source": "body" },
+        { "name": "projectId", "type": "string", "source": "params" },
+        { "name": "organizationId", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<Source>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/sources",
+      "serviceFile": "sources.service.ts",
+      "functionName": "getSourcesByProject",
+      "authenticated": true,
+      "parameters": [
+        { "name": "projectId", "type": "string", "source": "params" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" },
+        { "name": "type", "type": "string", "source": "query", "optional": true },
+        { "name": "status", "type": "string", "source": "query", "optional": true }
+      ],
+      "returns": "Promise<{ data: Source[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/:sourceId",
+      "serviceFile": "sources.service.ts",
+      "functionName": "getSourceById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "sourceId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ source: Source; stats: { recordCount: number; configurationCount: number; datasetCount: number } }>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/sources/:sourceId",
+      "serviceFile": "sources.service.ts",
+      "functionName": "updateSource",
+      "authenticated": true,
+      "parameters": [
+        { "name": "sourceId", "type": "string", "source": "params" },
+        { "name": "name", "type": "string", "source": "body", "optional": true },
+        { "name": "description", "type": "string", "source": "body", "optional": true }
+      ],
+      "returns": "Promise<Source>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sources/:sourceId",
+      "serviceFile": "sources.service.ts",
+      "functionName": "deleteSource",
+      "authenticated": true,
+      "parameters": [
+        { "name": "sourceId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/:sourceId/sync",
+      "serviceFile": "sources.service.ts",
+      "functionName": "syncApiSource",
+      "authenticated": true,
+      "parameters": [
+        { "name": "sourceId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ message: string; jobId: string }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/:sourceId/download",
+      "serviceFile": "sources.service.ts",
+      "functionName": "downloadSourceFile",
+      "authenticated": true,
+      "parameters": [
+        { "name": "sourceId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ filePath: string; filename: string; mimeType: string }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/:sourceId/configurations",
+      "serviceFile": "configurations.service.ts",
+      "functionName": "createConfiguration",
+      "authenticated": true,
+      "parameters": [
+        { "name": "name", "type": "string", "source": "body" },
+        { "name": "sourceId", "type": "string", "source": "params" },
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "piiDetection", "type": "object", "source": "body" },
+        { "name": "schemaNormalization", "type": "object", "source": "body" },
+        { "name": "qualityFiltering", "type": "object", "source": "body" },
+        { "name": "outputFormat", "type": "string", "source": "body" }
+      ],
+      "returns": "Promise<Configuration>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/:sourceId/configurations",
+      "serviceFile": "configurations.service.ts",
+      "functionName": "getConfigurationsBySource",
+      "authenticated": true,
+      "parameters": [
+        { "name": "sourceId", "type": "string", "source": "params" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" }
+      ],
+      "returns": "Promise<{ data: Configuration[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/configurations/:configurationId",
+      "serviceFile": "configurations.service.ts",
+      "functionName": "getConfigurationById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "configurationId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ configuration: Configuration; stats: { totalJobs: number; successfulJobs: number; failedJobs: number } }>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/configurations/:configurationId",
+      "serviceFile": "configurations.service.ts",
+      "functionName": "updateConfiguration",
+      "authenticated": true,
+      "parameters": [
+        { "name": "configurationId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<Configuration>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/configurations/:configurationId",
+      "serviceFile": "configurations.service.ts",
+      "functionName": "deleteConfiguration",
+      "authenticated": true,
+      "parameters": [
+        { "name": "configurationId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/configurations/:configurationId/run",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "createProcessingJob",
+      "authenticated": true,
+      "parameters": [
+        { "name": "configurationId", "type": "string", "source": "params" },
+        { "name": "organizationId", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<ProcessingJob>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/processing-jobs",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "createProcessingJob",
+      "authenticated": true,
+      "parameters": [
+        { "name": "configurationId", "type": "string", "source": "body" },
+        { "name": "organizationId", "type": "string", "source": "jwt" }
+      ],
+      "returns": "Promise<ProcessingJob>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/processing-jobs",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "getProcessingJobsByOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" },
+        { "name": "status", "type": "string", "source": "query", "optional": true },
+        { "name": "configurationId", "type": "string", "source": "query", "optional": true },
+        { "name": "sourceId", "type": "string", "source": "query", "optional": true }
+      ],
+      "returns": "Promise<{ data: ProcessingJob[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/processing-jobs/:jobId",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "getProcessingJobById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "jobId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<ProcessingJob>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/processing-jobs/:jobId",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "cancelProcessingJob",
+      "authenticated": true,
+      "parameters": [
+        { "name": "jobId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/processing-jobs/:jobId/logs",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "getProcessingJobLogs",
+      "authenticated": true,
+      "parameters": [
+        { "name": "jobId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ logs: Array<{ timestamp: string; level: string; message: string }> }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/processing-jobs/:jobId/retry",
+      "serviceFile": "processingJobs.service.ts",
+      "functionName": "retryProcessingJob",
+      "authenticated": true,
+      "parameters": [
+        { "name": "jobId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ newJobId: string; originalJobId: string; status: string }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/datasets",
+      "serviceFile": "datasets.service.ts",
+      "functionName": "getDatasetsByOrganization",
+      "authenticated": true,
+      "parameters": [
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" },
+        { "name": "projectId", "type": "string", "source": "query", "optional": true },
+        { "name": "format", "type": "string", "source": "query", "optional": true },
+        { "name": "status", "type": "string", "source": "query", "optional": true }
+      ],
+      "returns": "Promise<{ data: Dataset[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/datasets/:datasetId",
+      "serviceFile": "datasets.service.ts",
+      "functionName": "getDatasetById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "datasetId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ dataset: Dataset; metadata: { piiFieldsRedacted: number; recordsFiltered: number; sourceRecordCount: number; processingDuration: number } }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/datasets/:datasetId/download",
+      "serviceFile": "datasets.service.ts",
+      "functionName": "downloadDataset",
+      "authenticated": true,
+      "parameters": [
+        { "name": "datasetId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<{ filePath: string; filename: string; mimeType: string }>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/datasets/:datasetId",
+      "serviceFile": "datasets.service.ts",
+      "functionName": "deleteDataset",
+      "authenticated": true,
+      "parameters": [
+        { "name": "datasetId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/datasets/:datasetId/preview",
+      "serviceFile": "datasets.service.ts",
+      "functionName": "previewDataset",
+      "authenticated": true,
+      "parameters": [
+        { "name": "datasetId", "type": "string", "source": "params" },
+        { "name": "limit", "type": "number", "source": "query" }
+      ],
+      "returns": "Promise<{ records: unknown[]; totalRecords: number; previewCount: number }>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/schemas",
+      "serviceFile": "customSchemas.service.ts",
+      "functionName": "createCustomSchema",
+      "authenticated": true,
+      "parameters": [
+        { "name": "name", "type": "string", "source": "body" },
+        { "name": "description", "type": "string", "source": "body", "optional": true },
+        { "name": "projectId", "type": "string", "source": "params" },
+        { "name": "organizationId", "type": "string", "source": "jwt" },
+        { "name": "schemaDefinition", "type": "object", "source": "body" }
+      ],
+      "returns": "Promise<CustomSchema>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/schemas",
+      "serviceFile": "customSchemas.service.ts",
+      "functionName": "getCustomSchemasByProject",
+      "authenticated": true,
+      "parameters": [
+        { "name": "projectId", "type": "string", "source": "params" },
+        { "name": "page", "type": "number", "source": "query" },
+        { "name": "pageSize", "type": "number", "source": "query" }
+      ],
+      "returns": "Promise<{ data: CustomSchema[]; pagination: PaginationMeta }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/schemas/:schemaId",
+      "serviceFile": "customSchemas.service.ts",
+      "functionName": "getCustomSchemaById",
+      "authenticated": true,
+      "parameters": [
+        { "name": "schemaId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<CustomSchema>"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/schemas/:schemaId",
+      "serviceFile": "customSchemas.service.ts",
+      "functionName": "updateCustomSchema",
+      "authenticated": true,
+      "parameters": [
+        { "name": "schemaId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<CustomSchema>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/schemas/:schemaId",
+      "serviceFile": "customSchemas.service.ts",
+      "functionName": "deleteCustomSchema",
+      "authenticated": true,
+      "parameters": [
+        { "name": "schemaId", "type": "string", "source": "params" }
+      ],
+      "returns": "Promise<void>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/schemas/:schemaId/validate",
+      "serviceFile": "customSchemas.service.ts",
+      "functionName": "validateDataAgainstSchema",
+      "authenticated": true,
+      "parameters": [
+        { "name": "schemaId", "type": "string", "source": "params" },
+        { "name": "sampleData", "type": "array", "source": "body" }
+      ],
+      "returns": "Promise<{ valid: boolean; errors: string[]; validRecords: number; invalidRecords: number }>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "serviceFile": "health.service.ts",
+      "functionName": "getHealthStatus",
+      "authenticated": false,
+      "parameters": [],
+      "returns": "Promise<{ status: string; timestamp: string; version: string; services: { database: string; jobQueue: string } }>"
+    }
+  ]
+}
