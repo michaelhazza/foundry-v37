@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-01-29T12:00:00.000Z",
+  "applicationName": "Foundry",
+  "decisions": {
+    "authentication": {
+      "selectedOption": "JWT with refresh tokens",
+      "alternatives": ["Session-based", "OAuth provider (Auth0)"],
+      "rationale": "Stateless authentication, Constitution C mandates JWT, dual-token for security",
+      "adrId": "ADR-005",
+      "implementation": {
+        "accessTokenExpiry": "15m",
+        "refreshTokenExpiry": "7d",
+        "algorithm": "HS256",
+        "secretSource": "JWT_SECRET from Replit Secrets"
+      }
+    },
+    "multiTenant": {
+      "selectedOption": "Query-level enforcement with organizationId filter",
+      "alternatives": ["Database per tenant", "Schema per tenant", "Row-level security (RLS)"],
+      "rationale": "Simple to implement, explicit isolation, single database management",
+      "adrId": "ADR-007",
+      "implementation": {
+        "jwtClaim": "organizationId",
+        "queryPattern": "WHERE organization_id = $1",
+        "helperFunction": "findByOrganization<T>"
+      }
+    },
+    "softDelete": {
+      "selectedOption": "Timestamp-based soft delete with 30-day retention",
+      "alternatives": ["Hard delete", "Archive table", "Status column"],
+      "rationale": "PRD requires 30-day retention, accidental delete recovery, audit trail",
+      "adrId": "ADR-009",
+      "implementation": {
+        "columnName": "deleted_at",
+        "columnType": "TIMESTAMP NULL",
+        "queryFilter": "WHERE deleted_at IS NULL",
+        "purgeInterval": "30 days",
+        "affectedTables": ["projects", "sources", "datasets"]
+      }
+    },
+    "fileUpload": {
+      "selectedOption": "Local filesystem with Multer streaming",
+      "alternatives": ["AWS S3", "Cloudflare R2", "Database bytea"],
+      "rationale": "MVP budget constraint, ephemeral filesystem acceptable, can migrate post-MVP",
+      "adrId": "ADR-008",
+      "implementation": {
+        "uploadDirectory": "uploads/",
+        "filenamePattern": "crypto.randomUUID() + extension",
+        "sizeLimits": {
+          "csv": "50MB",
+          "excel": "50MB",
+          "documents": "25MB",
+          "images": "10MB"
+        },
+        "mimeTypeWhitelist": [
+          "text/csv",
+          "application/vnd.ms-excel",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "application/json"
+        ]
+      }
+    },
+    "errorHandling": {
+      "selectedOption": "Structured error codes with consistent envelope",
+      "alternatives": ["Plain text messages", "HTTP status only"],
+      "rationale": "Predictable error handling, frontend can map codes to UI, consistent format",
+      "adrId": "ADR-006",
+      "implementation": {
+        "errorEnvelope": "{ error: { code, message, details? } }",
+        "errorCodes": [
+          "VALIDATION_ERROR",
+          "UNAUTHORIZED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "CONFLICT",
+          "RATE_LIMIT_EXCEEDED",
+          "INTERNAL_ERROR",
+          "SERVICE_UNAVAILABLE"
+        ],
+        "helperLocation": "server/lib/response.ts"
+      }
+    },
+    "logging": {
+      "selectedOption": "Structured JSON logging with winston",
+      "alternatives": ["console.log", "morgan only", "External service (Loggly)"],
+      "rationale": "Parseable logs, different log levels, no console.log in production",
+      "adrId": "N/A - Implementation detail",
+      "implementation": {
+        "library": "winston",
+        "format": "JSON",
+        "levels": ["error", "warn", "info", "debug"],
+        "transports": ["Console", "File (error.log)"]
+      }
+    },
+    "jobQueue": {
+      "selectedOption": "In-memory queue with Node.js",
+      "alternatives": ["Bull (Redis)", "BullMQ (Redis)", "pg-boss (PostgreSQL)", "External Redis"],
+      "rationale": "No Redis on Replit (port conflict), in-memory sufficient for MVP, no persistence needed",
+      "adrId": "ADR-003",
+      "implementation": {
+        "queueType": "in-memory",
+        "concurrency": 3,
+        "persistenceOnRestart": false,
+        "location": "server/lib/job-queue.ts"
+      }
+    },
+    "databaseDriver": {
+      "selectedOption": "pg (node-postgres)",
+      "alternatives": ["Prisma", "TypeORM", "Sequelize"],
+      "rationale": "Constitution D mandates pg driver, no ORM allowed",
+      "adrId": "ADR-002",
+      "implementation": {
+        "driver": "pg",
+        "connectionPattern": "DATABASE_URL from Replit Secrets",
+        "queryPattern": "Parameterized queries with $1, $2, etc.",
+        "helperLocation": "server/db/query-helpers.ts"
+      }
+    },
+    "encryption": {
+      "selectedOption": "AES-256-CBC with random IV",
+      "alternatives": ["No encryption", "Database-level encryption", "HashiCorp Vault"],
+      "rationale": "Constitution audit patterns require encryption, AES-256 standard, simple implementation",
+      "adrId": "ADR-SEC-002",
+      "implementation": {
+        "algorithm": "aes-256-cbc",
+        "keySource": "ENCRYPTION_KEY from Replit Secrets (32-byte hex)",
+        "ivGeneration": "crypto.randomBytes(16)",
+        "storageFormat": "iv:encryptedData (base64)",
+        "encryptedFields": ["sources.teamwork_api_key"],
+        "serviceLocation": "server/services/encryption.service.ts"
+      }
+    },
+    "cryptographicRandomness": {
+      "selectedOption": "crypto.randomUUID() and crypto.randomBytes()",
+      "alternatives": ["Math.random()", "Timestamp-based", "Auto-increment IDs"],
+      "rationale": "Constitution C mandates cryptographic randomness, prevents token prediction",
+      "adrId": "ADR-011, ADR-SEC-001",
+      "implementation": {
+        "idGeneration": "crypto.randomUUID()",
+        "tokenGeneration": "crypto.randomBytes(32).toString('hex')",
+        "ivGeneration": "crypto.randomBytes(16)",
+        "useCases": [
+          "User IDs",
+          "Project IDs",
+          "File upload filenames",
+          "Password reset tokens",
+          "Encryption IVs"
+        ]
+      }
+    },
+    "networkBinding": {
+      "selectedOption": "IPv4-explicit binding addresses",
+      "alternatives": ["localhost binding", "IPv6 binding"],
+      "rationale": "Constitution C v4.3 prevents ECONNREFUSED errors, Vite proxy compatibility",
+      "adrId": "ADR-NET-001",
+      "implementation": {
+        "viteDev": "0.0.0.0:5000",
+        "expressDev": "127.0.0.1:3001",
+        "expressProduction": "0.0.0.0:5000",
+        "forbiddenPattern": "localhost"
+      }
+    },
+    "responseEnvelope": {
+      "selectedOption": "Standardized envelope with response helpers",
+      "alternatives": ["Plain responses", "JSON:API", "GraphQL"],
+      "rationale": "Predictable structure, frontend parsing, consistent pagination",
+      "adrId": "ADR-006",
+      "implementation": {
+        "successEnvelope": "{ data, meta: { timestamp } }",
+        "paginatedEnvelope": "{ data, pagination, meta }",
+        "errorEnvelope": "{ error: { code, message, details? } }",
+        "helpers": ["sendSuccess", "sendCreated", "sendPaginated", "sendNoContent"],
+        "helperLocation": "server/lib/response.ts",
+        "forbiddenPattern": "res.json() or res.status().json() in routes"
+      }
+    }
+  }
+}
